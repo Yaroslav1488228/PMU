@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:untitled/presentation/home_page/home_page.dart';
+import 'presentation/home_page/home_page.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,16 +9,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.white,
-        ),
-      ),
-      home: const MyHomePage(
-        title: 'Zhorov Yaroslav Sergeevich PIbd-33',
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.white)),
+      home: const MyHomePage(title: 'Каталог фильмов'),
     );
   }
 }

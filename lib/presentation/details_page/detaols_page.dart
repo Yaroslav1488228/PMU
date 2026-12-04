@@ -1,5 +1,6 @@
+
 import 'package:flutter/material.dart';
-import 'package:untitled/presentation/home_page/home_page.dart';
+import '../../domain/models/card_data.dart';
 
 class DetailsPage extends StatelessWidget {
   final CardData data;
@@ -9,26 +10,44 @@ class DetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            child: Image.network(data.imageUrl ?? ''),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4.0),
-            child: Text(
-              data.text,
-              style: Theme.of(context).textTheme.headlineLarge,
+      appBar: AppBar(
+        title: Text(data.text),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.asset(
+              data.imageUrl ?? '',
+              height: 260,
+              width: double.infinity,
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) =>
+              const SizedBox(
+                height: 200,
+                child: Center(
+                  child: Icon(Icons.movie, size: 80),
+                ),
+              ),
             ),
-          ),
-          Text(
-            data.descriptionText,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    data.text,
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(data.descriptionText),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
